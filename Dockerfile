@@ -30,7 +30,7 @@ COPY biaflows/PLA-dot-counting-with-speckle-enhancement.cppipe /app/PLA-dot-coun
 ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python
 COPY bilayers-overrides.txt /opt/bilayers-overrides.txt
 RUN python -m pip install uv==0.11.6 && uv venv /opt/bilayers --python 3.12 \
-    && echo "bilayers-auto-container @ git+https://github.com/NL-BioImaging/bilayers-auto-container.git@v0.2.0" \
+    && echo "bilayers-auto-container @ git+https://github.com/NL-BioImaging/bilayers-auto-container.git@v0.2.1" \
        | uv pip compile --no-cache --python /opt/bilayers/bin/python --only-binary :all: --override /opt/bilayers-overrides.txt \
          -o /opt/bilayers-requirements.txt - \
     && uv pip install --no-cache --python /opt/bilayers/bin/python --no-deps -r /opt/bilayers-requirements.txt \
@@ -39,13 +39,10 @@ RUN python -m pip install uv==0.11.6 && uv venv /opt/bilayers --python 3.12 \
 # folder (in the build context) holding this workflow's config.yaml
 ARG WORKFLOW_DIR=.
 COPY ${WORKFLOW_DIR}/config.yaml wrapper.py /app/
-# The BIAFLOWS wrapper reads its parameters from a descriptor (BiaflowsJob); generated from config.yaml,
-# inside the image only (a descriptor.json in the repository would make the Slurm client ignore config.yaml)
-RUN /opt/bilayers/bin/bilayers-auto to-biaflows /app/config.yaml -o /app/biaflows/descriptor.json
 RUN mkdir -p /data/in /data/out
 WORKDIR /app
 LABEL org.opencontainers.image.title="bilayers_SpotCounting-CellProfiler" \
       org.opencontainers.image.description="bilayers workflow container for SpotCounting-CellProfiler (CellProfiler 4.2.5), generated using bilayers-auto-container (https://github.com/NL-BioImaging/bilayers-auto-container)" \
       org.opencontainers.image.source="https://github.com/Cellular-Imaging-Amsterdam-UMC/bilayers_SpotCounting-CellProfiler" \
-      org.opencontainers.image.licenses="NOASSERTION"
+      org.opencontainers.image.licenses="GPL-3.0"
 ENTRYPOINT ["/opt/bilayers/bin/python", "/app/wrapper.py"]

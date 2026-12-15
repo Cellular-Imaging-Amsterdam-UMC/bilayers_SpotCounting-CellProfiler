@@ -8,9 +8,9 @@
 > spec (`config.yaml`), and adds OME-Zarr conversion and RO-Crate metadata. See
 > [generated-notes.md](generated-notes.md) for how it was made.
 
-> **Licence: unknown.** The source repository (and the NEUBIAS template it was made from) has no
-> licence file. The original pipeline and wrapper in `biaflows/` are included as they are; their
-> reuse terms must be clarified with the author before this workflow is distributed further.
+> **Licence: GPL-3.0** ([LICENSE](LICENSE)). The source repository has no licence file; its author,
+> Torec Luik, confirmed (to the maintainers of this repository) that W_SpotCounting-CellProfiler is
+> GPL-3.0, like his other workflows. The original pipeline and wrapper are in `biaflows/`, unchanged.
 
 PLA (proximity ligation assay) dot counting with **CellProfiler 4.2.5**. The headless pipeline
 `PLA-dot-counting-with-speckle-enhancement.cppipe` takes RGB images with PLA dots in the red channel
@@ -29,9 +29,10 @@ file or store:
 - **green**: not used;
 - **blue (third) channel**: nuclei, 30-80 pixels in diameter.
 
-OME-Zarr is converted to TIFF for CellProfiler; multi-channel images are then written as
-channel-interleaved (RGB) TIFFs, the form the pipeline reads as one colour image (see
-[generated-notes.md](generated-notes.md)). One Z plane and one time point per image.
+OME-Zarr is converted to TIFF for CellProfiler; the TIFFs are then written as plain 2D TIFFs with
+interleaved channels (RGB), the form the pipeline reads as one colour image (see
+[generated-notes.md](generated-notes.md)). One Z plane and one time point per image (stacks are
+refused).
 
 ## Parameters
 
@@ -117,7 +118,7 @@ On Slurm, BIOMERO runs the image with `--infolder` and `--outfolder`.
 - Workflow: [W_SpotCounting-CellProfiler](https://github.com/TorecLuik/W_SpotCounting-CellProfiler)
   v1.0.1 by Torec Luik (pipeline and BIAFLOWS wrapper, in `biaflows/`), made from the NEUBIAS template
   [W_NucleiSegmentation-CellProfiler](https://github.com/Neubias-WG5/W_NucleiSegmentation-CellProfiler).
-  **Licence unknown** (no licence file in either repository).
+  **GPL-3.0**, as confirmed by the author (the source repository has no licence file).
 - [CellProfiler](https://cellprofiler.org) 4.2.5 (BSD-3-Clause): Stirling DR, Swain-Bowden MJ, Lucas AM,
   Carpenter AE, Cimini BA, Goodman A. *CellProfiler 4: improvements in speed, utility and usability.*
   BMC Bioinformatics 22, 433 (2021). https://doi.org/10.1186/s12859-021-04344-9

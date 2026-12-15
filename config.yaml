@@ -5,13 +5,13 @@
 citations:
   - name: "SpotCounting-CellProfiler (W_SpotCounting-CellProfiler v1.0.1)"
     doi: ""
-    license: "unknown (the source repository has no licence)"
+    license: "GPL-3.0"
     description: "BIAFLOWS workflow by Torec Luik (https://github.com/TorecLuik/W_SpotCounting-CellProfiler), made from
       the NEUBIAS template Neubias-WG5/W_NucleiSegmentation-CellProfiler: the CellProfiler pipeline
       PLA-dot-counting-with-speckle-enhancement.cppipe segments nuclei in the blue channel, grows them by 30 pixels
       into cells, enhances speckles in the red channel, detects the PLA dots there and counts the dots per cell;
-      it writes tab-separated tables and an outline overlay per image. The source repository has no licence file,
-      so its licence is unknown."
+      it writes tab-separated tables and an outline overlay per image. Licensed GPL-3.0, as confirmed by the
+      author (the source repository has no licence file)."
   - name: "CellProfiler 4.2.5"
     doi: "10.1186/s12859-021-04344-9"
     license: "BSD-3-Clause"
@@ -29,8 +29,8 @@ algorithm_folder_name: "SpotCounting-CellProfiler"
 exec_function:
   name: "generate_cli_command"
   # the original BIAFLOWS wrapper inside the container, with its Python 3.7; wrapper.py (the entrypoint)
-  # calls it BIAFLOWS-style (--infolder --outfolder --gtfolder --local -nmc)
-  cli_command: "/usr/bin/python3.7 /app/biaflows/wrapper.py --descriptor /app/biaflows/descriptor.json"
+  # calls it BIAFLOWS-style (--descriptor <generated from this file> --infolder --outfolder --gtfolder --local -nmc)
+  cli_command: "/usr/bin/python3.7 /app/biaflows/wrapper.py"
   hidden_args:
 
 inputs:

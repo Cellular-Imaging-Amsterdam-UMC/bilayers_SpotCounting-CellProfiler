@@ -54,7 +54,7 @@ Positions and sizes are in pixels; the pipeline does not use pixel sizes. 2D onl
   deviation of the dots per cell; population standard deviation, NaN without cells).
 - **Observed:** `synthetic_0.tif	1	7.75	0.433`, `synthetic_1.tif	2	8.25	3.562`.
 - **Caveat:** `FileName_raw_data` is the name inside the container: a multi-channel image is given to
-  CellProfiler as `<image name>.tif` (written channel-interleaved by `wrapper.py`); match it to the
+  CellProfiler as `<image name>.tif` (rewritten as a plain, channel-interleaved TIFF by `wrapper.py`); match it to the
   input image by name without extension.
 
 ### Nuclei and dots — `MyExpt_Nuclei.txt`, `MyExpt_PLA_dots.txt` (tab-separated text)
@@ -79,8 +79,8 @@ Positions and sizes are in pixels; the pipeline does not use pixel sizes. 2D onl
 ### Caveats
 - No parameters: diameters, thresholds and the 30 px cell growth are fixed in the pipeline and were
   chosen for the original data; images with other magnification or brightness may need another pipeline.
-- The image must be RGB-like: red = PLA, blue = DNA (3 channels; with 2 channels the second becomes
-  green and the blue (nucleus) channel is empty, so nothing is found).
+- The image must be RGB-like: red = PLA, blue = DNA (3 channels; a 2-channel image reaches CellProfiler
+  as a 2-sample TIFF, which it cannot read, so the run fails; not run through the container).
 - The tables have `.txt` names although tab-separated: the Slurm client attaches them as files (only
   `.csv` becomes an OMERO table).
 - Only what the pipeline exports is available (no dot intensities, sizes or positions).
