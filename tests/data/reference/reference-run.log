@@ -1,0 +1,33 @@
+Times reported are CPU and Wall-clock times for each module
+Tue Dec 15 18:03:15 2026: Image # 1, module Images # 1: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module Metadata # 2: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module NamesAndTypes # 3: CPU_time = 0.25 secs, Wall_time = 0.11 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module Groups # 4: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module ColorToGray # 5: CPU_time = 0.02 secs, Wall_time = 0.01 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module IdentifyPrimaryObjects # 6: CPU_time = 0.07 secs, Wall_time = 0.06 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module IdentifySecondaryObjects # 7: CPU_time = 0.03 secs, Wall_time = 0.02 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module EnhanceOrSuppressFeatures # 8: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module IdentifyPrimaryObjects # 9: CPU_time = 0.02 secs, Wall_time = 0.02 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module RelateObjects # 10: CPU_time = 0.01 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module OverlayOutlines # 11: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module SaveImages # 12: CPU_time = 0.11 secs, Wall_time = 0.12 secs
+Tue Dec 15 18:03:15 2026: Image # 1, module ExportToSpreadsheet # 13: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:15 2026: Image # 2, module Images # 1: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:15 2026: Image # 2, module Metadata # 2: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:15 2026: Image # 2, module NamesAndTypes # 3: CPU_time = 0.16 secs, Wall_time = 0.06 secs
+Tue Dec 15 18:03:15 2026: Image # 2, module Groups # 4: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:15 2026: Image # 2, module ColorToGray # 5: CPU_time = 0.01 secs, Wall_time = 0.01 secs
+Tue Dec 15 18:03:15 2026: Image # 2, module IdentifyPrimaryObjects # 6: CPU_time = 0.07 secs, Wall_time = 0.03 secs
+Tue Dec 15 18:03:16 2026: Image # 2, module IdentifySecondaryObjects # 7: CPU_time = 0.06 secs, Wall_time = 0.03 secs
+Tue Dec 15 18:03:16 2026: Image # 2, module EnhanceOrSuppressFeatures # 8: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:16 2026: Image # 2, module IdentifyPrimaryObjects # 9: CPU_time = 0.03 secs, Wall_time = 0.02 secs
+Tue Dec 15 18:03:16 2026: Image # 2, module RelateObjects # 10: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:16 2026: Image # 2, module OverlayOutlines # 11: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+Tue Dec 15 18:03:16 2026: Image # 2, module SaveImages # 12: CPU_time = 0.21 secs, Wall_time = 0.12 secs
+Tue Dec 15 18:03:16 2026: Image # 2, module ExportToSpreadsheet # 13: CPU_time = 0.00 secs, Wall_time = 0.00 secs
+/usr/lib/python3.7/site-packages/skan/csr.py:21: NumbaDeprecationWarning: The 'numba.jitclass' decorator has moved to 'numba.experimental.jitclass' to better reflect the experimental nature of the functionality. Please update your imports to accommodate this change and see http://numba.pydata.org/numba-doc/latest/reference/deprecation.html#change-of-jitclass-location for the time frame.
+  @numba.jitclass(csr_spec)
+Progress: 0  % ... Status: 2 - 'Initialisation...'
+Progress: 25 % ... Status:   - 'Launching workflow...'
+Progress: 90 % ... Status:   - 'Computing and uploading metrics...'
+Progress: 100% ... Status: 3 - ''

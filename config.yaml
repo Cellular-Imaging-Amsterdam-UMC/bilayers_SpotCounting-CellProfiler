@@ -1,0 +1,107 @@
+# Bilayers spec of this workflow; the Slurm client reads it directly from the repository (at a release tag).
+# SpotCounting-CellProfiler (W_SpotCounting-CellProfiler v1.0.1, a BIAFLOWS workflow): a CellProfiler 4.2.5
+# pipeline counting PLA dots (red channel) per cell around nuclei (blue channel) in RGB images. The original
+# BIAFLOWS wrapper runs unchanged (wrapper.py, tool hook); CellProfiler reads TIFF, so OME-Zarr is converted.
+citations:
+  - name: "SpotCounting-CellProfiler (W_SpotCounting-CellProfiler v1.0.1)"
+    doi: ""
+    license: "unknown (the source repository has no licence)"
+    description: "BIAFLOWS workflow by Torec Luik (https://github.com/TorecLuik/W_SpotCounting-CellProfiler), made from
+      the NEUBIAS template Neubias-WG5/W_NucleiSegmentation-CellProfiler: the CellProfiler pipeline
+      PLA-dot-counting-with-speckle-enhancement.cppipe segments nuclei in the blue channel, grows them by 30 pixels
+      into cells, enhances speckles in the red channel, detects the PLA dots there and counts the dots per cell;
+      it writes tab-separated tables and an outline overlay per image. The source repository has no licence file,
+      so its licence is unknown."
+  - name: "CellProfiler 4.2.5"
+    doi: "10.1186/s12859-021-04344-9"
+    license: "BSD-3-Clause"
+    description: "CellProfiler 4: improvements in speed, utility and usability. Stirling DR, Swain-Bowden MJ,
+      Lucas AM, Carpenter AE, Cimini BA, Goodman A. BMC Bioinformatics 22, 433 (2021). https://cellprofiler.org"
+
+docker_image:
+  org: cellularimagingcf
+  name: bilayers_spotcounting-cellprofiler
+  tag: "v1.0.0"
+  platform: "linux/amd64"
+
+algorithm_folder_name: "SpotCounting-CellProfiler"
+
+exec_function:
+  name: "generate_cli_command"
+  # the original BIAFLOWS wrapper inside the container, with its Python 3.7; wrapper.py (the entrypoint)
+  # calls it BIAFLOWS-style (--infolder --outfolder --gtfolder --local -nmc)
+  cli_command: "/usr/bin/python3.7 /app/biaflows/wrapper.py --descriptor /app/biaflows/descriptor.json"
+  hidden_args:
+
+inputs:
+  - name: infolder
+    type: image
+    label: "RGB images"
+    subtype:
+      - color
+    description: "Folder of 2D RGB (3-channel) images: PLA dots in the red (first) channel, nuclei (DNA) in the
+      blue (third) channel; the green channel is not used. Nuclei are expected 30-80 pixels in diameter and
+      dots 2-8 pixels."
+    cli_tag: "--infolder"
+    cli_order: 1
+    default: "directory"
+    optional: False
+    format:
+      - tiff
+    folder_name: "/data/in"
+    file_count: multiple
+    unique_string:
+      - "*"
+    section_id: "inputs"
+    mode: "beginner"
+    depth: False
+    timepoints: False
+    tiled: False
+    pyramidal: False
+
+outputs:
+  - name: outfolder
+    type: measurement
+    label: "Spot count tables"
+    description: "Tab-separated tables from CellProfiler (.txt): MyExpt_Cells.txt (PLA dots per cell),
+      MyExpt_Image.txt (mean and standard deviation of the dots per cell, per image), MyExpt_Nuclei.txt and
+      MyExpt_PLA_dots.txt (object numbers) and MyExpt_Experiment.txt (run metadata)."
+    cli_tag: "--outfolder"
+    cli_order: 2
+    default: "directory"
+    optional: False
+    format:
+      - txt
+    folder_name: "/data/out"
+    file_count: multiple
+    unique_string:
+      - "MyExpt_*.txt"
+    section_id: "outputs"
+    mode: "beginner"
+  - name: overlays
+    type: image
+    label: "Outline overlays"
+    subtype:
+      - color
+    description: "Per input image, <image>_overlay.png: the RGB image with the outlines of the cells (red),
+      nuclei (green) and PLA dots (blue) drawn on it, for viewing (not label images)."
+    cli_tag: "None"
+    cli_order: 0
+    default: "directory"
+    optional: False
+    format:
+      - png
+    folder_name: "/data/out"
+    file_count: multiple
+    unique_string:
+      - "*_overlay.png"
+    section_id: "outputs"
+    mode: "beginner"
+    depth: False
+    timepoints: False
+    tiled: False
+    pyramidal: False
+
+parameters: []
+
+display_only:

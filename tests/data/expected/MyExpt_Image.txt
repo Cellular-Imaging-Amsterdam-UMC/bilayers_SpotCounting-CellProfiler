@@ -1,0 +1,3 @@
+FileName_raw_data	ImageNumber	Mean_Cells_Children_PLA_dots_Count	StDev_Cells_Children_PLA_dots_Count
+synthetic_0.tif	1	7.75	0.4330127018922193
+synthetic_1.tif	2	8.25	3.5619517121937516
