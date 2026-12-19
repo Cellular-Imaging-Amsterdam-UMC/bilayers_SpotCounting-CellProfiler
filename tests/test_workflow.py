@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config.yaml"
 DOCKERFILE = ROOT / "Dockerfile"
 DATA = Path(__file__).parent / "data"
-TEMPLATE_TAG = "v0.2.1"
+TEMPLATE_TAG = "v0.3.0"
 TABLES = ["MyExpt_Cells.txt", "MyExpt_Image.txt", "MyExpt_Nuclei.txt", "MyExpt_PLA_dots.txt", "MyExpt_Experiment.txt"]
 OVERLAYS = ["synthetic_0_overlay.png", "synthetic_1_overlay.png"]
 
